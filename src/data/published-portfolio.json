@@ -967,13 +967,13 @@
     },
     "siteFavicon": "",
     "themePalette": {
-      "primary": "#FF8145",
-      "secondary": "#FFCE54",
-      "background": "#130A0E",
-      "surface": "#281719",
+      "primary": "#A234FA",
+      "secondary": "#CB89FF",
+      "background": "#090611",
+      "surface": "#170D26",
       "text": "#F8F3FF",
-      "muted": "#E0C1B4",
-      "border": "#995539"
+      "muted": "#B7A0CD",
+      "border": "#7335A7"
     },
     "typography": {
       "headingScale": 1,
