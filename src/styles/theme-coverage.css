@@ -610,3 +610,23 @@ body{color:var(--jf-text);scrollbar-color:var(--jf-scroll-thumb) var(--jf-scroll
 .site-shell .sidebar .side-nav{scrollbar-color:var(--jf-scroll-thumb) transparent!important}
 .site-shell .sidebar .side-nav::-webkit-scrollbar-track{background:transparent}
 .site-shell .sidebar .side-nav::-webkit-scrollbar-thumb{background:var(--jf-scroll-thumb);border-color:transparent}
+
+/* Inline rich-text links follow the active palette, including Studio previews. */
+.rich-text a.rich-link,.site-shell .rich-text a.rich-link{
+ color:var(--jf-secondary)!important;
+ -webkit-text-fill-color:var(--jf-secondary)!important;
+ text-decoration:underline!important;
+ text-decoration-color:currentColor!important;
+ text-underline-offset:.18em;
+ text-decoration-thickness:.075em;
+ overflow-wrap:anywhere;
+}
+.rich-text a.rich-link:hover,.site-shell .rich-text a.rich-link:hover{
+ color:var(--jf-primary)!important;
+ -webkit-text-fill-color:var(--jf-primary)!important;
+}
+.rich-text a.rich-link:focus-visible{
+ outline:2px solid var(--jf-secondary);
+ outline-offset:3px;
+ border-radius:2px;
+}
