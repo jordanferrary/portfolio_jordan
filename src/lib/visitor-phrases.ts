@@ -508,9 +508,9 @@ export const VISITOR_PHRASES:Record<string,{pt:string;es:string}>={
   "pt": "Pós-produção",
   "es": "Posproducción"
  },
- "A spooky little hammerhead shark based on a concept by Oscar Ibanez. I had a lot of fun bringing this character into 3D and playing around with its shapes, expressions, and Halloween-inspired details.": {
-  "pt": "Um pequeno tubarão-martelo assustador inspirado em um conceito de Oscar Ibanez. Foi muito divertido transformar esse personagem em 3D e explorar suas formas, expressões e detalhes de Halloween.",
-  "es": "Un pequeño tiburón martillo espeluznante basado en un concepto de Oscar Ibanez. Me divertí llevándolo al 3D y explorando sus formas, expresiones y detalles inspirados en Halloween."
+ "A spooky little hammerhead shark based on an original illustration. I had a lot of fun bringing this character into 3D and playing around with its shapes, expressions, and Halloween-inspired details.": {
+  "pt": "Um pequeno tubarão-martelo assustador inspirado em uma ilustração original. Foi muito divertido transformar esse personagem em 3D e explorar suas formas, expressões e detalhes de Halloween.",
+  "es": "Un pequeño tiburón martillo espeluznante basado en una ilustración original. Me divertí llevándolo al 3D y explorando sus formas, expresiones y detalles inspirados en Halloween."
  },
  "A whimsical little world where fantasy, color, and creativity come together.": {
   "pt": "Um pequeno mundo lúdico onde fantasia, cor e criatividade se encontram.",
