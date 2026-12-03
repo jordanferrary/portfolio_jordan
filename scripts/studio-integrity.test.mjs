@@ -60,3 +60,36 @@ test('published package has unique project and page IDs and valid seven-color pa
  for(const key of ['primary','secondary','background','surface','text','muted','border'])assert.match(store.themePalette[key],/^#[0-9a-f]{6}$/i)
  for(const project of store.projects)assert.ok(Array.isArray(project.blocks))
 })
+
+test('rich text renders safe Markdown links without exposing the destination',async()=>{
+ const {createRequire}=await import('node:module')
+ const require=createRequire(import.meta.url)
+ const React=require('react')
+ const {renderToStaticMarkup}=require('react-dom/server')
+ const load=(source,dependencies={})=>{
+  const output=ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText
+  const mod={exports:{}}
+  new Function('require','module','exports',output)(name=>Object.hasOwn(dependencies,name)?dependencies[name]:require(name),mod,mod.exports)
+  return mod.exports
+ }
+ const protectedName=load(await read('src/components/ui/protected-name.tsx'))
+ const source=await read('src/data/custom-pages.ts')
+ const start=source.indexOf('export function safePageHref(')
+ const end=source.indexOf('export function normalizeCustomPages(',start)
+ assert.ok(start>=0&&end>start)
+ const safeHref=load(source.slice(start,end))
+ const {RichText}=load(await read('src/components/ui/rich-text.tsx'),{'./protected-name':protectedName,'../../data/custom-pages':safeHref})
+ const render=value=>renderToStaticMarkup(React.createElement(RichText,{value}))
+ const html=render('**Original Concept:** [Guilherme Franco](https://www.instagram.com/p/CJgKsv9jcjI/)')
+ assert.match(html,/<a[^>]*class="rich-link"[^>]*href="https:\/\/www\.instagram\.com\/p\/CJgKsv9jcjI\/"[^>]*>Guilherme Franco<\/a>/)
+ assert.match(html,/target="_blank"/)
+ assert.match(html,/rel="noopener noreferrer"/)
+ assert.doesNotMatch(html.replace(/<[^>]+>/g,''),/https:|\[Guilherme/)
+ assert.match(html,/<strong>/)
+ assert.match(render('[Home](#/inicio)'),/href="#\/inicio"/)
+ assert.doesNotMatch(render('[Home](#/inicio)'),/target="_blank"/)
+ assert.doesNotMatch(render('[Unsafe](javascript:alert(1))'),/<a\b/)
+ assert.match(render('**[Name](https://example.com)**'),/<strong><a\b/)
+ const css=await read('src/styles/theme-coverage.css')
+ assert.match(css,/a\.rich-link\s*\{[^}]*var\(--jf-secondary\)[^}]*text-decoration:underline/)
+})
