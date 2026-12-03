@@ -70,7 +70,7 @@ function publicCopy(source:string){
   /[a-zA-ZÀ-ÿ]/.test(clean)&&
   !/^(https?:|site:|mailto:|#\/|www\.)/i.test(clean)&&
   !/^[\d\s.,;/\\+\-|:!?%]+$/.test(clean)&&
-  !/^(Jordan Ferrary|GitHub|Instagram|Behance|ArtStation|YouTube|Blender|ZBrush|Krita|Substance Painter)$/i.test(clean)
+  !/^(Jordan Ferrary|Guilherme Franco|GitHub|Instagram|Behance|ArtStation|YouTube|Blender|ZBrush|Krita|Substance Painter)$/i.test(clean)
 }
 export function localPhrase(source:string,language:VisitorLanguage):string|null{
  if(language==='en')return source
@@ -156,11 +156,11 @@ export async function translatePublicText(source:string,language:VisitorLanguage
  if(typeof document!=='undefined'&&document.documentElement.dataset.jfStudioActive==='true')return source
  // Keep the artist name intact even inside a sentence not yet in the local phrasebook.
  // Translate only the surrounding text, never send the name to a translation API.
- if(/Jordan Ferrary/i.test(text)){
-  const parts=text.split(/(Jordan Ferrary)/gi)
+ if(/Jordan Ferrary|Guilherme Franco/i.test(text)){
+  const parts=text.split(/(Jordan Ferrary|Guilherme Franco)/gi)
   const translatedParts:string[]=[]
   for(const part of parts){
-   if(/^Jordan Ferrary$/i.test(part)){translatedParts.push('Jordan Ferrary');continue}
+   if(/^(Jordan Ferrary|Guilherme Franco)$/i.test(part)){translatedParts.push(part);continue}
    if(!part.trim()){translatedParts.push(part);continue}
    const core=part.trim()
    const translated=await translatePublicText(core,language)
