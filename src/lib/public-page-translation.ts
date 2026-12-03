@@ -70,7 +70,7 @@ function publicCopy(source:string){
   /[a-zA-ZÀ-ÿ]/.test(clean)&&
   !/^(https?:|site:|mailto:|#\/|www\.)/i.test(clean)&&
   !/^[\d\s.,;/\\+\-|:!?%]+$/.test(clean)&&
-  !/^(Jordan Ferrary|Oscar Ibanez|GitHub|Instagram|Behance|ArtStation|YouTube|Blender|ZBrush|Krita|Substance Painter)$/i.test(clean)
+  !/^(Jordan Ferrary|GitHub|Instagram|Behance|ArtStation|YouTube|Blender|ZBrush|Krita|Substance Painter)$/i.test(clean)
 }
 export function localPhrase(source:string,language:VisitorLanguage):string|null{
  if(language==='en')return source
