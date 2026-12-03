@@ -1,11 +1,26 @@
 import type {ReactNode} from 'react'
 import { protectArtistName } from './protected-name'
-/** Small, safe formatting syntax: **bold**, *italic*, ==purple==. React escapes user text. */
+import {safePageHref} from '../../data/custom-pages'
+/** Small, safe formatting syntax: **bold**, *italic*, ==accent==, [label](url). React escapes user text. */
 export function inlineFormat(value:string):ReactNode[]{
  const out:ReactNode[]=[]
  let cursor=0
  let key=0
  while(cursor<value.length){
+  if(value[cursor]==='['){
+   const match=/^\[([^\]\r\n]+)\]\(([^\s()]+(?:\([^\s()]*\)[^\s()]*)*)\)/.exec(value.slice(cursor))
+   if(match){
+    const href=safePageHref(match[2])
+    if(href){
+     const external=/^https?:/i.test(href)
+     out.push(<a key={key++} className="rich-link" href={href} target={external?'_blank':undefined} rel={external?'noopener noreferrer':undefined}>{protectArtistName(match[1])}</a>)
+    }else{
+     out.push(<span key={key++}>{protectArtistName(match[0])}</span>)
+    }
+    cursor+=match[0].length
+    continue
+   }
+  }
   const pair=value.startsWith('**',cursor)?'**':value.startsWith('==',cursor)?'==':value[cursor]==='*'?'*':null
   if(pair){
    const end=value.indexOf(pair,cursor+pair.length)
@@ -18,7 +33,7 @@ export function inlineFormat(value:string):ReactNode[]{
   }
   const start=cursor
   cursor++
-  while(cursor<value.length&&!value.startsWith('**',cursor)&&!value.startsWith('==',cursor)&&value[cursor]!=='*')cursor++
+  while(cursor<value.length&&!value.startsWith('**',cursor)&&!value.startsWith('==',cursor)&&value[cursor]!=='*'&&value[cursor]!=='[')cursor++
   out.push(<span key={key++}>{protectArtistName(value.slice(start,cursor))}</span>)
  }
  return out
